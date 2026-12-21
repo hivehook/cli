@@ -26,7 +26,7 @@ Or download a prebuilt binary from the [releases page](https://github.com/hiveho
 
 ## Quickstart
 
-Authenticate with an API key (create one in the dashboard under **Settings → API keys**):
+Run the following command and approve the sign-in in your browser. For a script, create a key under **API Keys** in the dashboard and set `HIVEHOOK_API_KEY`.
 
 ```sh
 hivehook login
@@ -37,11 +37,11 @@ Then use it:
 ```sh
 hivehook status
 hivehook sources list
-hivehook sources create --data '{"slug":"stripe","providerType":"stripe","secret":"whsec_..."}'
+hivehook sources create --data '{"name":"Stripe","slug":"stripe","providerType":"stripe","verifyConfig":{"secret":"whsec_..."}}'
 hivehook events list --limit 20
 ```
 
-Every command prints JSON, so it pipes into `jq` and scripts.
+Resource commands print JSON, so their output pipes into `jq` and scripts.
 
 ## Authentication
 
@@ -77,8 +77,8 @@ Resource groups follow a consistent `list` / `get` / `create` / `update` / `dele
 `create` and `update` read a JSON body from `--data`, a file (`--file`/`-f`), or stdin:
 
 ```sh
-echo '{"slug":"github","providerType":"github"}' | hivehook sources create
-hivehook destinations update dst_9a2f -f dest.json
+echo '{"name":"GitHub","slug":"github","providerType":"github","verifyConfig":{"secret":"replace-me"}}' | hivehook sources create
+hivehook sources update "$SOURCE_ID" -f source.json
 ```
 
 Run `hivehook <group> --help` for the full list of subcommands and flags.
